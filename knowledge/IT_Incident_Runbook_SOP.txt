@@ -1,0 +1,44 @@
+ENTERPRISE IT STANDARD OPERATING PROCEDURE (SOP)
+Document ID: SOP-IT-2026-04
+Title: Tier-1 Incident Classification & Remediation Runbook
+Effective Date: December 2026
+
+====================================================================
+1. SEVERITY CLASSIFICATION MATRIX
+====================================================================
+- P1 (Critical): Complete service outage affecting an entire site, department, or business-critical system (e.g., authentication failure, core email/voice outage). Target response: 15 minutes.
+- P2 (High): Major feature degradation or regional slowdown affecting multiple users where a temporary workaround exists. Target response: 1 hour.
+- P3 (Medium/Low): Single-user issue, minor configuration request, or non-urgent device/application error. Target response: 4 hours.
+
+====================================================================
+2. MICROSOFT TEAMS & AUTHENTICATION (ENTRA ID)
+====================================================================
+Common Symptoms:
+- Desktop client login failure with Error Code 80090016 (Trusted Platform Module / Keyset does not exist).
+- Unable to join meetings or dial out via Teams Phone Direct Routing.
+
+Approved Remediation Steps:
+1. Verify service health in the Microsoft 365 Admin Center and check conditional access sign-in logs in Microsoft Entra ID.
+2. Clear local client credentials: sign out of Microsoft Teams, clear the Windows Credential Manager cache for "MicrosoftOffice16" / "msteams", and clear the local Teams cache folder (%userprofile%\appdata\local\Packages\MSTeams_8wekyb3d8bbwe).
+3. Re-register device workplace join using `dsregcmd /status` and prompt the user to re-authenticate with MFA.
+
+====================================================================
+3. EXCHANGE ONLINE & EMAIL DELIVERY
+====================================================================
+Common Symptoms:
+- Delayed external email delivery or Non-Delivery Reports (NDR 550 5.7.1).
+- Outlook desktop stuck on "Disconnected" or "Trying to connect".
+
+Approved Remediation Steps:
+1. Run a Message Trace in the Exchange Admin Center (EAC) to verify mail flow routing and check SPF/DKIM/DMARC alignment.
+2. Test network connectivity to `outlook.office365.com` over TCP port 443 and verify no local proxy or VPN split-tunnel rule is blocking traffic.
+3. Rebuild the user's Outlook OST profile via Control Panel > Mail if the issue is isolated to a single workstation.
+
+====================================================================
+4. CORPORATE VPN & NETWORK CONNECTIVITY
+====================================================================
+Common Symptoms:
+- Remote users unable to reach internal intranet portals or experiencing packet loss on voice calls.
+
+Approved Remediation Steps:
+1. Confirm the user's local ISP
